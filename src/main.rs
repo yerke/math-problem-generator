@@ -1,5 +1,5 @@
 use std::fs::File;
-use std::io::{BufWriter, Write};
+use std::io::Write;
 use fastrand::i32;
 
 const TYPST_FILE_HEADER: &str = r#"
@@ -46,13 +46,15 @@ fn generate_element(op: &Operation) -> String {
 fn addition(min_val: i32, max_val: i32) -> String {
     let a = i32(min_val..=max_val);
     let b = i32(min_val..=max_val);
-    format!("{} + {} =", a, b)
+    let c = a + b;
+    format!("{} + {} = #hide[{}]", a, b, c)
 }
 
 fn subtraction(min_val: i32, max_val: i32) -> String {
     let a = i32(min_val+1..=max_val);
     let b = i32(min_val..a);
-    format!("{} - {} =", a, b)
+    let c = a - b;
+    format!("{} - {} = #hide[{}]", a, b, c)
 }
 
 fn main() {
